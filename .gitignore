@@ -1,0 +1,9 @@
+.import/
+.export/
+*.import
+*.tmp
+
+.DS_Store
+.vscode/
+.idea/
+

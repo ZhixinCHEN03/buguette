@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://dj4aeasrxi1j0"]
+
+[ext_resource type="Script" uid="uid://dkrn85plh5uax" path="res://scripts/items/items_milk.gd" id="1_i4p7a"]
+[ext_resource type="Texture2D" uid="uid://bm0p0kco1rnlt" path="res://assets/items/1000018968.png" id="1_yyaen"]
+[ext_resource type="AudioStream" uid="uid://dh0m2i73q5r7h" path="res://assets/sound/audio/Retro PickUp 18.wav" id="2_ykq6l"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i4p7a"]
+radius = 4.0
+height = 10.0
+
+[node name="Items_Milk" type="Area2D"]
+script = ExtResource("1_i4p7a")
+pickup_sfx = ExtResource("2_ykq6l")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.016796887, 0.01796876)
+texture = ExtResource("1_yyaen")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_i4p7a")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

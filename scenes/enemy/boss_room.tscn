@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://cqi2el78uli50"]
+
+[ext_resource type="Script" uid="uid://d30l6royn1ll0" path="res://scripts/enemy/attackarea/boss_room.gd" id="1_2bbyg"]
+[ext_resource type="PackedScene" uid="uid://dqvr5oppjboer" path="res://scenes/enemy/BOSS/bean_boss.tscn" id="2_qn4lk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2bbyg"]
+size = Vector2(858, 382)
+
+[node name="bossroom" type="Node2D"]
+
+[node name="BossSpawnArea" type="Area2D" parent="."]
+script = ExtResource("1_2bbyg")
+boss_scene = ExtResource("2_qn4lk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossSpawnArea"]
+position = Vector2(419, 181)
+shape = SubResource("RectangleShape2D_2bbyg")
+
+[node name="BossSpawnPoint" type="Marker2D" parent="."]
+position = Vector2(392, 174)
+
+[connection signal="body_entered" from="BossSpawnArea" to="BossSpawnArea" method="_on_body_entered"]

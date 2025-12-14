@@ -1,0 +1,127 @@
+[gd_scene load_steps=20 format=3 uid="uid://dqvr5oppjboer"]
+
+[ext_resource type="Script" uid="uid://1hhwqy0tcgvn" path="res://scripts/enemy/BOSS/bean_boss.gd" id="1_7ma37"]
+[ext_resource type="PackedScene" uid="uid://lndf6f1u1gxs" path="res://scenes/enemy/BOSS/bean.tscn" id="2_6f7dc"]
+[ext_resource type="Texture2D" uid="uid://c6ydu2x4q5vqp" path="res://assets/v1.1 dungeon crawler 16X16 pixel pack/effects (new)/explosion_anim_spritesheet.png" id="3_udt7p"]
+[ext_resource type="Texture2D" uid="uid://cqw8llbhbhxa" path="res://assets/enemy/bean_atk-8c4e.png" id="4_f7a8e"]
+[ext_resource type="Texture2D" uid="uid://cenesx4lrgbr5" path="res://assets/enemy/bean_walk-8c51.png" id="5_rf7q1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47m3c"]
+atlas = ExtResource("3_udt7p")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7n7hu"]
+atlas = ExtResource("3_udt7p")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wp27n"]
+atlas = ExtResource("3_udt7p")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6qxv"]
+atlas = ExtResource("3_udt7p")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oyvrj"]
+atlas = ExtResource("4_f7a8e")
+region = Rect2(0, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e18u5"]
+atlas = ExtResource("4_f7a8e")
+region = Rect2(1280, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnfgf"]
+atlas = ExtResource("4_f7a8e")
+region = Rect2(2560, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tqmwj"]
+atlas = ExtResource("4_f7a8e")
+region = Rect2(3840, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fwu6h"]
+atlas = ExtResource("5_rf7q1")
+region = Rect2(0, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbwev"]
+atlas = ExtResource("5_rf7q1")
+region = Rect2(1280, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30a50"]
+atlas = ExtResource("5_rf7q1")
+region = Rect2(2560, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ow45"]
+atlas = ExtResource("5_rf7q1")
+region = Rect2(3840, 0, 1280, 1280)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qn2m5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47m3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7n7hu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wp27n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s6qxv")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oyvrj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e18u5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnfgf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tqmwj")
+}],
+"loop": false,
+"name": &"throw",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fwu6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbwev")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30a50")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ow45")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0hljd"]
+radius = 4.0
+height = 12.0
+
+[node name="BeanBoss" type="CharacterBody2D"]
+script = ExtResource("1_7ma37")
+bean_projectile_scene = ExtResource("2_6f7dc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(2.3841858e-07, -2.3841858e-07)
+scale = Vector2(0.25712585, 0.25691834)
+sprite_frames = SubResource("SpriteFrames_qn2m5")
+animation = &"death"
+autoplay = "walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_0hljd")

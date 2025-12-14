@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://7ij85g334e1h"]
+
+[ext_resource type="Script" uid="uid://y8oycec24p73" path="res://scripts/items/items_butter.gd" id="1_e6i4c"]
+[ext_resource type="Texture2D" uid="uid://d17ny7rajfqfe" path="res://assets/items/1000018969.png" id="2_jm8qb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr1y1"]
+size = Vector2(10, 6)
+
+[node name="Items_butter" type="Area2D"]
+script = ExtResource("1_e6i4c")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0.99999994, 0.7500007)
+scale = Vector2(0.018749999, 0.019531248)
+texture = ExtResource("2_jm8qb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_tr1y1")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

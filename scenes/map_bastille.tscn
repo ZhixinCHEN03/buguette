@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://0wi22xo5o75c"]
+
+[ext_resource type="PackedScene" uid="uid://c3jongasy0wnw" path="res://scenes/map.tscn" id="1_uggkw"]
+
+[node name="Map_Bastille" type="Node2D"]
+
+[node name="Map" parent="." instance=ExtResource("1_uggkw")]

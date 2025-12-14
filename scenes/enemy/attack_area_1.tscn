@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://dvpmnblmjni13"]
+
+[ext_resource type="Script" uid="uid://c43bvdb7xws3e" path="res://scripts/enemy/attackarea/attack_area_1.gd" id="1_tmkpb"]
+[ext_resource type="PackedScene" uid="uid://bpqsy7r6qnssj" path="res://scenes/enemy/knife_enemy.tscn" id="2_1jpcd"]
+[ext_resource type="PackedScene" uid="uid://cfq40g2ieiex2" path="res://scenes/enemy/butter_enemy.tscn" id="3_oejr0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahwv8"]
+size = Vector2(537, 304)
+
+[node name="AttackArea_1" type="Area2D"]
+script = ExtResource("1_tmkpb")
+knife_enemy = ExtResource("2_1jpcd")
+butter_enemy = ExtResource("3_oejr0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(267.5, 157)
+shape = SubResource("RectangleShape2D_ahwv8")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

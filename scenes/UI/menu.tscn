@@ -1,0 +1,132 @@
+[gd_scene load_steps=12 format=3 uid="uid://dh38xqi1wd3j6"]
+
+[ext_resource type="Script" uid="uid://8xmpr3hmqikv" path="res://scripts/menu.gd" id="1_u81ku"]
+[ext_resource type="FontFile" uid="uid://3oi1u2pm0nlk" path="res://assets/button/Minecraft.ttf" id="3_ny0ke"]
+[ext_resource type="Texture2D" uid="uid://ctt1fht8mdxly" path="res://assets/button/1000018972.png" id="4_78n2u"]
+[ext_resource type="Texture2D" uid="uid://bjhjjmkbed4cu" path="res://assets/button/1000018974.png" id="5_svcqa"]
+[ext_resource type="Texture2D" uid="uid://cwa0nrsc76wiv" path="res://assets/background.jpg" id="6_aklih"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_78n2u"]
+texture = ExtResource("6_aklih")
+modulate_color = Color(1, 1, 1, 0.91600007)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ofy2k"]
+texture = ExtResource("4_78n2u")
+expand_margin_top = 67.0
+expand_margin_bottom = 57.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ypw4e"]
+texture = ExtResource("5_svcqa")
+expand_margin_top = 67.0
+expand_margin_bottom = 57.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ny0ke"]
+texture = ExtResource("5_svcqa")
+expand_margin_top = 67.0
+expand_margin_bottom = 57.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_svcqa"]
+texture = ExtResource("5_svcqa")
+expand_margin_top = 67.0
+expand_margin_bottom = 57.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aklih"]
+texture = ExtResource("5_svcqa")
+expand_margin_top = 67.0
+expand_margin_bottom = 57.0
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u81ku")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_78n2u")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(199, 100)
+layout_mode = 0
+offset_left = 475.0
+offset_top = 272.0
+offset_right = 702.0
+offset_bottom = 472.0
+theme_override_constants/separation = 25
+
+[node name="play" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(2.5357218, 1.9397439, 1.5570382, 1)
+theme_override_fonts/font = ExtResource("3_ny0ke")
+theme_override_font_sizes/font_size = 49
+theme_override_styles/normal = SubResource("StyleBoxTexture_ofy2k")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ypw4e")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_ny0ke")
+theme_override_styles/hover = SubResource("StyleBoxTexture_svcqa")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_aklih")
+text = "Play
+"
+
+[node name="quit" type="Button" parent="VBoxContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(50, 25)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(2.5357218, 1.9397439, 1.5570382, 1)
+theme_override_fonts/font = ExtResource("3_ny0ke")
+theme_override_font_sizes/font_size = 49
+theme_override_styles/normal = SubResource("StyleBoxTexture_ofy2k")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ypw4e")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_ny0ke")
+theme_override_styles/hover = SubResource("StyleBoxTexture_svcqa")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_aklih")
+text = "Quit
+"
+
+[node name="setting" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(50, 25)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(2.5357218, 1.9397439, 1.5570382, 1)
+theme_override_fonts/font = ExtResource("3_ny0ke")
+theme_override_font_sizes/font_size = 49
+theme_override_styles/normal = SubResource("StyleBoxTexture_ofy2k")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ypw4e")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_ny0ke")
+theme_override_styles/hover = SubResource("StyleBoxTexture_svcqa")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_aklih")
+text = "Setting"
+
+[node name="logo" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -338.0
+offset_top = -220.0
+offset_right = 338.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0.20646158, 0.15434724, 0.016859565, 1)
+theme_override_constants/shadow_offset_x = 7
+theme_override_fonts/font = ExtResource("3_ny0ke")
+theme_override_font_sizes/font_size = 47
+text = "Bread Warrior: 
+Rise of the Baguette"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="VBoxContainer/quit" to="." method="_on_quit_pressed"]
